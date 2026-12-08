@@ -1,5 +1,5 @@
 /* =============================================================================
-   TinitiateAI MASTERCLASS ACADEMY - UNIFIED GLOBAL LAYOUT & NAVIGATION
+   TINITIATE MASTERCLASS ACADEMY - UNIFIED GLOBAL LAYOUT & NAVIGATION
    Theme: Data Engineering Royal Violet Theme with Animated Rotating Border Beam
    Dropdown: PySpark Rich Visual Dropdown (AI, Data Engineering, Governance, PySpark)
    Layout: 3-Column Topic Layout (Left: All Topics | Center: Content | Right: In-Page)
@@ -400,6 +400,13 @@ code, kbd, samp, pre {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #fdba74;
+}
+a.placement-section-title {
+  display: block;
+  text-decoration: none;
+}
+a.placement-section-title:hover {
+  text-decoration: underline;
 }
 .master-dropdown-item.placement-item {
   gap: 10px;
