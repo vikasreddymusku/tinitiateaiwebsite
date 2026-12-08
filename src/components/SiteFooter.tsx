@@ -38,8 +38,8 @@ export function SiteFooter() {
   return <footer className="border-t border-neutral-200 bg-subtle">
     <div className="mx-auto max-w-7xl px-4 sm:px-6">
       {/* Columns */}
-      <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-[1.4fr_0.7fr_1fr_1.25fr] lg:gap-12">
-        <div className="col-span-2 lg:col-span-1">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 xl:grid-cols-[1.4fr_0.7fr_1fr_minmax(270px,1.25fr)] xl:gap-8">
+        <div className="col-span-2 xl:col-span-1">
           <Link href="/" aria-label="Tinitiate AI homepage" className="inline-block">
             <Logo className="w-[230px] sm:w-[250px]" />
           </Link>
@@ -64,13 +64,18 @@ export function SiteFooter() {
           <ul className="mt-5 space-y-3">{pathLinks.map(l => <li key={l.href}><Link href={l.href} className={link}>{l.label}</Link></li>)}</ul>
         </nav>
 
-        <div className="col-span-2 lg:col-span-1">
+        <div className="col-span-2 xl:col-span-1">
           <h2 className={heading}>Contact &amp; office</h2>
           <ul className="mt-5 space-y-5 text-[15px] leading-6 text-neutral-700">
             <li className="flex gap-3"><PiEnvelopeSimpleDuotone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" /><a href="mailto:contact@tinitiateai.com" className="break-all font-medium text-ink hover:text-accent">contact@tinitiateai.com</a></li>
             <li className="flex gap-3"><PiPhoneDuotone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
-              <div><p><span className="font-semibold text-ink">India</span> <a href="tel:+916309123485" className="whitespace-nowrap hover:text-accent">+91 6309123485</a></p>
-                <p className="mt-1"><span className="font-semibold text-ink">US Phone Number/Whatsapp ::</span> <a href={contact.phones[1].href} className="whitespace-nowrap hover:text-accent">{contact.phones[1].label}</a> <a href={contact.usWhatsapp.href} target="_blank" rel="noopener noreferrer" aria-label="Chat on US WhatsApp" title="US WhatsApp" className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#25D366] align-middle text-white transition-colors hover:bg-[#128C7E]"><FaWhatsapp aria-hidden="true" className="size-5" /></a></p></div>
+              <div data-footer-phones="true" className="grid min-w-0 gap-1">
+                <p className="font-semibold text-ink">Phone Number/Whatsapp</p>
+                {contact.phones.map(({ region, label, href }, index) => <div key={region} data-footer-phone-row={region} className="flex flex-nowrap items-center gap-1.5 whitespace-nowrap text-[14px] leading-6">
+                  <span data-footer-phone-text className="whitespace-nowrap"><span className="font-semibold text-ink">{region}</span> <a href={href} className="whitespace-nowrap hover:text-accent">{label}</a></span>
+                  <a href={index === 0 ? contact.whatsapp.href : contact.usWhatsapp.href} target="_blank" rel="noopener noreferrer" aria-label={`Chat on ${region} WhatsApp`} title={`Chat on ${region} WhatsApp`} className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-[#128C7E] hover:bg-emerald-100 dark:text-[#25D366]"><FaWhatsapp aria-hidden="true" className="size-[18px]" /></a>
+                </div>)}
+              </div>
             </li>
             <li className="flex gap-3"><PiMapPinDuotone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
               <div className="space-y-3">

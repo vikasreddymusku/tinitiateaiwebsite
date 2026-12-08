@@ -30,7 +30,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/foundational-masterclass.webp"
+    "image": "/images/course-artwork/white/foundational-masterclass.webp"
   },
   {
     "slug": "Python",
@@ -120,7 +120,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/python.webp"
+    "image": "/images/course-artwork/white/python.webp"
   },
   {
     "slug": "sql-language-course",
@@ -218,7 +218,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/sql-language-course.webp"
+    "image": "/images/course-artwork/white/sql-language-course.webp"
   },
   {
     "slug": "data-structures",
@@ -251,7 +251,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/data-structures.webp"
+    "image": "/images/course-artwork/white/data-structures.webp"
   },
   {
     "slug": "authentication",
@@ -284,7 +284,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/authentication.webp"
+    "image": "/images/course-artwork/white/authentication.webp"
   },
   {
     "slug": "apis",
@@ -317,7 +317,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/apis.webp"
+    "image": "/images/course-artwork/white/apis.webp"
   },
   {
     "slug": "microservices",
@@ -350,7 +350,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/microservices.webp"
+    "image": "/images/course-artwork/white/microservices.webp"
   },
   {
     "slug": "oop",
@@ -383,7 +383,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/oop.webp"
+    "image": "/images/course-artwork/white/oop.webp"
   },
   {
     "slug": "design-patterns",
@@ -416,7 +416,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/design-patterns.webp"
+    "image": "/images/course-artwork/white/design-patterns.webp"
   },
   {
     "slug": "ai-masterclass",
