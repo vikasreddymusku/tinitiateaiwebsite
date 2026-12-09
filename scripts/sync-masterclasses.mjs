@@ -87,6 +87,7 @@ function main() {
       fs.writeFileSync(to, data);
       exists ? updated++ : added++;
     }
+    execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'standardize-masterclass-chrome.mjs')], { stdio: 'inherit' });
     console.log(`MasterClasses synced: ${added} added, ${updated} updated, ${same} unchanged.`);
   } finally {
     if (temp) fs.rmSync(temp, { recursive: true, force: true });

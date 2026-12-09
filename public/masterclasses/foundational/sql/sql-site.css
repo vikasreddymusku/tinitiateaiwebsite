@@ -190,3 +190,8 @@
 /* Job-Ready Guarantee Tracks: compact desktop navigation */
 @media (min-width:1280px) { .sql-header-row > .sql-logo img { width:190px; } .sql-header-nav > ul > li > a, .sql-header-nav summary { padding-inline:8px; font-size:14px; } }
 @media (min-width:1536px) { .sql-header-row > .sql-logo img { width:230px; } }
+
+/* Footer phone rows */
+.sql-footer-contact [data-footer-phones] { min-width: 0; overflow-wrap: normal; }
+.sql-footer-contact [data-footer-phone-row] { white-space: nowrap; }
+.sql-footer-contact [data-footer-phone-row] svg { margin: 0; color: inherit; }
