@@ -1,9 +1,9 @@
 'use client';
 import Link from 'next/link';
+import { contactMarkup } from '../../public/site-chrome.mjs';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Mail, Phone, Sparkles } from 'lucide-react';
-import { PiWhatsappLogoDuotone } from 'react-icons/pi';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { cn } from '@/lib/cn';
 import { paths, toolIcon } from '@/data/paths';
@@ -137,7 +137,7 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
         <div className="mt-4 grid gap-2">
           <Link href={BOOK} onClick={close} className="flex h-12 items-center justify-center gap-2 rounded-full bg-accent text-base font-semibold text-white">Book 2 free sessions <ArrowRight aria-hidden="true" className="size-4" /></Link>
           <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center rounded-full border border-neutral-200 text-base font-semibold text-ink">Chat on WhatsApp</a>
-          <div className="flex flex-wrap items-center justify-center gap-2 text-sm font-semibold text-ink"><a href={contact.phones[1].href} className="hover:text-accent">US Phone Number/Whatsapp :: {contact.phones[1].label}</a><a href={contact.usWhatsapp.href} target="_blank" rel="noopener noreferrer" aria-label="Chat on US WhatsApp" title="US WhatsApp" className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-colors hover:bg-[#128C7E]"><FaWhatsapp aria-hidden="true" className="size-5" /></a></div>
+          <div className="flex flex-wrap items-center justify-center gap-2 text-sm font-semibold text-ink"><a href={contact.phones[1].href} className="hover:text-accent">USA {contact.phones[1].label}</a><a href={contact.usWhatsapp.href} target="_blank" rel="noopener noreferrer" aria-label="Chat on US WhatsApp" title="US WhatsApp" className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-colors hover:bg-[#128C7E]"><FaWhatsapp aria-hidden="true" className="size-5" /></a></div>
         </div>
       </div>
     </nav>}
@@ -145,26 +145,7 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
 }
 
 /** Thin contact strip above the header (desktop): the new-batch offer and every way to reach us. Scrolls away; the header stays. */
-function TopBar() {
-  const [india, usa] = contact.phones;
-  const item = 'inline-flex items-center gap-1.5 text-white/80 transition-colors hover:text-white';
-  return <div className="hidden bg-[linear-gradient(90deg,#0b1640,#1c2f8f_55%,#3b1f8f)] text-[13px] text-white xl:block">
-    <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-6 px-6">
-      <Link href={BOOK} className="group inline-flex items-center gap-2 font-medium">
-        <Sparkles aria-hidden="true" className="size-3.5 text-[#fff200]" />
-        New weekday &amp; weekend batches open
-        <span className="text-white/60">·</span>
-        <span className="font-semibold text-[#fff200] underline-offset-4 group-hover:underline">First 2 sessions free</span>
-      </Link>
-      <ul className="flex shrink-0 items-center gap-3 2xl:gap-5">
-        <li><a href={india.href} className={item}><Phone aria-hidden="true" className="size-3.5" />{india.label}</a></li>
-        <li className="flex items-center gap-1.5 whitespace-nowrap"><a href={usa.href} className={item}><Phone aria-hidden="true" className="size-3.5" />US Phone Number/Whatsapp :: {usa.label}</a><a href={contact.usWhatsapp.href} target="_blank" rel="noopener noreferrer" aria-label="Chat on US WhatsApp" title="US WhatsApp" className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-colors hover:bg-[#128C7E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><FaWhatsapp aria-hidden="true" className="size-4" /></a></li>
-        <li><a href={`mailto:${contact.email}`} className={item}><Mail aria-hidden="true" className="size-3.5" />{contact.email}</a></li>
-        <li><a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1 font-semibold text-white transition-colors hover:bg-emerald-400"><PiWhatsappLogoDuotone aria-hidden="true" className="size-4" />WhatsApp</a></li>
-      </ul>
-    </div>
-  </div>;
-}
+function TopBar() { return <div id="tia-contact-strip" dangerouslySetInnerHTML={{__html:contactMarkup()}}/>; }
 
 export function SiteHeader() {
   const pathname = usePathname();

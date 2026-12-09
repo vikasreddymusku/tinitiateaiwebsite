@@ -1,0 +1,58 @@
+/* Single shared website and Academy contact/footer layout. */
+#tia-contact-strip,#tia-site-footer {box-sizing:border-box; font-family:var(--font-instrument,Arial),Arial,sans-serif; line-height:1.55; letter-spacing:normal; text-transform:none; text-align:left; width:100%; max-width:none; margin:0; padding:0; }
+#tia-contact-strip *,#tia-site-footer *{box-sizing:border-box;}
+#tia-contact-strip {background:linear-gradient(90deg,#0b1640,#1c2f8f 55%,#3b1f8f);color:#fff;font-size:13px;position:relative;z-index:1;}
+#tia-contact-strip a,#tia-site-footer a{color:inherit;text-decoration:none;}
+#tia-contact-strip a:hover,#tia-site-footer a:hover{text-decoration:underline;}
+#tia-contact-strip .tia-chrome-width,#tia-site-footer .tia-chrome-width {max-width:1280px;margin:0 auto;padding-inline:24px;}
+#tia-contact-strip .tia-contact-inner,#tia-contact-strip .tia-contact-items,#tia-contact-strip .tia-contact-phone,#tia-contact-strip .tia-contact-offer,#tia-contact-strip .tia-contact-email{display:flex;align-items:center;gap:7px;}
+#tia-contact-strip .tia-contact-inner{justify-content:space-between;gap:12px;min-height:36px;padding-block:4px;flex-wrap:wrap;}
+#tia-contact-strip .tia-contact-items{gap:14px;flex-wrap:wrap;}
+#tia-contact-strip .tia-contact-phone,#tia-contact-strip .tia-contact-email,#tia-contact-strip .tia-contact-offer{white-space:nowrap;}
+#tia-contact-strip .tia-contact-offer strong,#tia-contact-strip .tia-contact-offer svg{color:#fff200;}
+#tia-contact-strip svg,#tia-site-footer svg{width:16px;height:16px;flex:none;display:inline-block;vertical-align:middle;}
+#tia-contact-strip .tia-wa,#tia-site-footer .tia-wa{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:50%;}
+#tia-contact-strip .tia-wa{background:#128c7e;color:white;}
+#tia-site-footer .tia-wa{color:#128c7e;}
+#tia-site-footer{--tia-bg:#f5f4f1;--tia-fg:#363b45;--tia-ink:#101114;--tia-muted:#9298a3;--tia-border:#dedee1;--tia-surface:white;background:var(--tia-bg);color:var(--tia-fg);border-top:1px solid var(--tia-border);font-size:15px;}
+[data-theme=dark] #tia-site-footer,.theme-dark #tia-site-footer,.dark #tia-site-footer{--tia-bg:#16171b;--tia-fg:#d0d3dc;--tia-ink:#fff;--tia-muted:#a2a8b2;--tia-border:#373941;--tia-surface:#23252b;}
+#tia-site-footer .tia-footer-grid{display:grid;grid-template-columns:1.4fr .7fr 1fr minmax(270px,1.25fr);gap:32px;padding-block:40px;}
+#tia-site-footer .tia-footer-grid>*{min-width:0;}
+#tia-site-footer img{display:block;width:250px;max-width:100%;height:auto;object-fit:contain;margin:0;}
+#tia-site-footer .tia-logo-dark{display:none;}
+[data-theme=dark] #tia-site-footer .tia-logo-light,.theme-dark #tia-site-footer .tia-logo-light,.dark #tia-site-footer .tia-logo-light{display:none;}
+[data-theme=dark] #tia-site-footer .tia-logo-dark,.theme-dark #tia-site-footer .tia-logo-dark,.dark #tia-site-footer .tia-logo-dark{display:block;}
+#tia-site-footer h2{font-size:13px;line-height:1.4;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tia-muted);margin:0 0 19px;padding:0;border:0;}
+#tia-site-footer p,#tia-site-footer address{font-size:inherit;line-height:1.7;font-style:normal;margin:0;padding:0;color:inherit;}
+#tia-site-footer strong{color:var(--tia-ink);font-weight:600;}
+#tia-site-footer .tia-footer-brand p{margin-top:22px;line-height:1.85;}
+#tia-site-footer ul{display:block;margin:0;padding:0;list-style:none;}
+#tia-site-footer li{margin:0 0 10px;padding:0;list-style:none;}
+#tia-site-footer .tia-socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;}
+#tia-site-footer .tia-socials li{margin:0;}
+#tia-site-footer .tia-socials a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--tia-border);background:var(--tia-surface);}
+#tia-site-footer .tia-socials a:hover{color:#3155ed;border-color:#3155ed;}
+#tia-site-footer .tia-footer-row{display:flex;align-items:flex-start;gap:10px;margin:0 0 18px;}
+#tia-site-footer .tia-footer-row>svg{margin-top:4px;color:#3155ed;}
+#tia-site-footer .tia-footer-phone{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;margin-top:4px;}
+#tia-site-footer address+address{margin-top:12px;}
+#tia-site-footer .tia-footer-base{border-top:1px solid var(--tia-border);font-size:13px;color:var(--tia-muted);}
+#tia-site-footer .tia-footer-base>.tia-chrome-width{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px;flex-wrap:wrap;}
+#tia-site-footer .tia-footer-base ul{display:flex;gap:16px;flex-wrap:wrap;}
+#tia-site-footer .tia-footer-base li{margin:0;}
+@media(max-width:1199px){#tia-site-footer .tia-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}#tia-site-footer .tia-footer-brand,#tia-site-footer .tia-footer-office{grid-column:1/-1;}#tia-contact-strip .tia-contact-inner{justify-content:center;}}
+@media(max-width:680px){#tia-contact-strip .tia-chrome-width,#tia-site-footer .tia-chrome-width{padding-inline:14px;}#tia-contact-strip .tia-contact-offer{font-size:11px;white-space:normal;flex-wrap:wrap;justify-content:center;}#tia-contact-strip .tia-contact-items{font-size:11px;gap:7px;justify-content:center;}#tia-site-footer .tia-footer-grid{padding-block:24px;}#tia-contact-strip .tia-contact-email{max-width:100%;}}
+[data-theme=light] #tia-site-footer{--tia-bg:#f5f4f1;--tia-fg:#363b45;--tia-ink:#101114;--tia-muted:#9298a3;--tia-border:#dedee1;--tia-surface:white;}
+[data-theme=light] #tia-site-footer .tia-logo-light{display:block;}
+[data-theme=light] #tia-site-footer .tia-logo-dark{display:none;}
+/* Keep contact items on a single desktop row; mobile uses natural wrapping. */
+@media(min-width:1024px){
+ #tia-contact-strip .tia-contact-inner{flex-wrap:nowrap;justify-content:space-between;gap:10px;padding-inline:16px;}
+ #tia-contact-strip .tia-contact-items{flex-wrap:nowrap;gap:10px;}
+ #tia-contact-strip .tia-contact-offer,#tia-contact-strip .tia-contact-phone,#tia-contact-strip .tia-contact-email{flex:none;white-space:nowrap;}
+}
+/* Only the shared footer, never the lesson layout. */
+@media(min-width:1024px) and (max-width:1199px){
+ #tia-site-footer .tia-footer-grid{grid-template-columns:1.4fr .7fr 1fr minmax(255px,1.25fr);gap:20px;}
+ #tia-site-footer .tia-footer-brand,#tia-site-footer .tia-footer-office{grid-column:auto;}
+}

@@ -28,7 +28,7 @@ export function DomainArtwork({ id, hero = false }: { id: DomainId; hero?: boole
 export function DomainCards({query = ''}:{query?:string}) {
   const q=query.trim().toLowerCase();
   const domainText=(d:typeof domains[number])=>`${d.label} ${d.id==='ai'?'Artificial Intelligence':''} ${d.description}`.toLowerCase();
-  const matching=domains.map(d=>({d, tracks:courses.filter(c=>c.domain===d.id), matches:courses.filter(c=>c.domain===d.id&&[c.title,c.shortDescription,...c.focus,domainText(d)].join(' ').toLowerCase().includes(q))})).filter(({d,matches})=>!q||matches.length||domainText(d).includes(q));
+  const matching=domains.map(d=>({d, tracks:courses.filter(c=>c.domain===d.id&&c.slug!=='foundational-masterclass'), matches:courses.filter(c=>c.domain===d.id&&c.slug!=='foundational-masterclass'&&[c.title,c.shortDescription,...c.focus,domainText(d)].join(' ').toLowerCase().includes(q))})).filter(({d,matches})=>!q||matches.length||domainText(d).includes(q));
   return <div>
     {q&&<p className="mb-4 text-sm text-neutral-600" aria-live="polite">{matching.length} matching domains for “{query}” · <Link href="/courses" className="font-semibold text-accent">Clear search</Link></p>}
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-domain-grid>

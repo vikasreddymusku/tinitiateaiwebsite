@@ -449,7 +449,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/ai-masterclass.webp"
+    "image": "/images/course-artwork/white/ai-masterclass.webp"
   },
   {
     "slug": "agentic-development",
@@ -482,7 +482,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/agentic-development.webp"
+    "image": "/images/course-artwork/white/agentic-development.webp"
   },
   {
     "slug": "langgraph",
@@ -515,7 +515,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/langgraph.webp"
+    "image": "/images/course-artwork/white/langgraph.webp"
   },
   {
     "slug": "crewai",
@@ -548,7 +548,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/crewai.webp"
+    "image": "/images/course-artwork/white/crewai.webp"
   },
   {
     "slug": "aws-bedrock",
@@ -581,7 +581,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/aws-bedrock.webp"
+    "image": "/images/course-artwork/white/aws-bedrock.webp"
   },
   {
     "slug": "aws-strands",
@@ -614,7 +614,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/aws-strands.webp"
+    "image": "/images/course-artwork/white/aws-strands.webp"
   },
   {
     "slug": "azure-foundry",
@@ -647,7 +647,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/azure-foundry.webp"
+    "image": "/images/course-artwork/white/azure-foundry.webp"
   },
   {
     "slug": "claude-sdk",
@@ -680,7 +680,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/claude-sdk.webp"
+    "image": "/images/course-artwork/white/claude-sdk.webp"
   },
   {
     "slug": "google-gemini-sdk",
@@ -713,7 +713,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/google-gemini-sdk.webp"
+    "image": "/images/course-artwork/white/google-gemini-sdk.webp"
   },
   {
     "slug": "data-engineering-masterclass",
@@ -783,7 +783,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/data-engineering-masterclass.webp"
+    "image": "/images/course-artwork/white/data-engineering-masterclass.webp"
   },
   {
     "slug": "pyspark",
@@ -857,7 +857,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/pyspark.webp"
+    "image": "/images/course-artwork/white/pyspark.webp"
   },
   {
     "slug": "databricks",
@@ -890,7 +890,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/databricks.webp"
+    "image": "/images/course-artwork/white/databricks.webp"
   },
   {
     "slug": "aws-data-engineering",
@@ -923,7 +923,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/aws-data-engineering.webp"
+    "image": "/images/course-artwork/white/aws-data-engineering.webp"
   },
   {
     "slug": "snowflake-data-engineering",
@@ -977,7 +977,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/snowflake-data-engineering.webp"
+    "image": "/images/course-artwork/white/snowflake-data-engineering.webp"
   },
   {
     "slug": "azure-data-engineering",
@@ -1010,7 +1010,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/azure-data-engineering.webp"
+    "image": "/images/course-artwork/white/azure-data-engineering.webp"
   },
   {
     "slug": "on-prem-pandas-polars",
@@ -1043,7 +1043,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/on-prem-pandas-polars.webp"
+    "image": "/images/course-artwork/white/on-prem-pandas-polars.webp"
   },
   {
     "slug": "duckdb",
@@ -1076,7 +1076,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/duckdb.webp"
+    "image": "/images/course-artwork/white/duckdb.webp"
   },
   {
     "slug": "data-governance-masterclass",
@@ -1109,7 +1109,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/data-governance-masterclass.webp"
+    "image": "/images/course-artwork/white/data-governance-masterclass.webp"
   },
   {
     "slug": "apache-atlas",
@@ -1142,7 +1142,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/apache-atlas.webp"
+    "image": "/images/course-artwork/white/apache-atlas.webp"
   },
   {
     "slug": "unity-catalog",
@@ -1175,7 +1175,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/unity-catalog.webp"
+    "image": "/images/course-artwork/white/unity-catalog.webp"
   },
   {
     "slug": "purview",
@@ -1217,7 +1217,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/purview.webp"
+    "image": "/images/course-artwork/white/purview.webp"
   },
   {
     "slug": "full-stack-masterclass",
@@ -1250,7 +1250,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/full-stack-masterclass.webp"
+    "image": "/images/course-artwork/white/full-stack-masterclass.webp"
   },
   {
     "slug": "python-fastapi",
@@ -1283,7 +1283,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/python-fastapi.webp"
+    "image": "/images/course-artwork/white/python-fastapi.webp"
   },
   {
     "slug": "nodejs-react-nextjs",
@@ -1316,7 +1316,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/nodejs-react-nextjs.webp"
+    "image": "/images/course-artwork/white/nodejs-react-nextjs.webp"
   },
   {
     "slug": "dotnet-csharp",
@@ -1349,7 +1349,7 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/dotnet-csharp.webp"
+    "image": "/images/course-artwork/white/dotnet-csharp.webp"
   },
   {
     "slug": "java-full-stack-development",
@@ -1382,6 +1382,6 @@
         "topics": []
       }
     ],
-    "image": "/images/course-artwork/java-full-stack-development.webp"
+    "image": "/images/course-artwork/white/java-full-stack-development.webp"
   }
 ]
