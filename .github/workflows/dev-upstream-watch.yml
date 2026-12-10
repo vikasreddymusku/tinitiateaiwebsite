@@ -1,0 +1,109 @@
+name: Development upstream watcher
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dev-upstream-watch.yml'
+      - 'scripts/dev-upstream-sync.sh'
+permissions:
+  contents: read
+concurrency:
+  group: development-upstream-sync
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'vikasreddymusku/tinitiateaiwebsite' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      needed: ${{ steps.heads.outputs.needed }}
+      production: ${{ steps.heads.outputs.production }}
+      masterclass: ${{ steps.heads.outputs.masterclass }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.dev-sync-production
+            /masterclass-source.json
+          sparse-checkout-cone-mode: false
+      - name: Check both upstream heads
+        id: heads
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          production=$(git ls-remote --exit-code https://github.com/tinitiateaiprime/tinitiateaiwebsite.git refs/heads/main | cut -f1)
+          masterclass=$(git ls-remote --exit-code https://github.com/jaykumsi/masterclass-interactive-web-training-center.git refs/heads/main | cut -f1)
+          old_production=$(cat .dev-sync-production)
+          old_masterclass=$(python3 -c 'import json; print(json.load(open("masterclass-source.json"))["commit"])')
+          for sha in "$production" "$masterclass" "$old_production" "$old_masterclass"; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Invalid source SHA"; exit 1; }
+          done
+          needed=false
+          if [[ "$production" != "$old_production" || "$masterclass" != "$old_masterclass" || "$EVENT" != schedule ]]; then
+            needed=true
+          fi
+          echo "production=$production" >> "$GITHUB_OUTPUT"
+          echo "masterclass=$masterclass" >> "$GITHUB_OUTPUT"
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
+          echo "Production: $old_production -> $production"
+          echo "MasterClass: $old_masterclass -> $masterclass"
+          if [[ "$needed" == false ]]; then echo "Both upstream repositories are already synchronized."; fi
+  synchronize:
+    needs: check
+    if: needs.check.outputs.needed == 'true' && github.repository == 'vikasreddymusku/tinitiateaiwebsite' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+      - name: Prepare safe candidate
+        id: sync
+        shell: bash
+        env:
+          SYNC_PRODUCTION_SHA: ${{ needs.check.outputs.production }}
+          SYNC_MASTERCLASS_SHA: ${{ needs.check.outputs.masterclass }}
+        run: bash scripts/dev-upstream-sync.sh
+      - name: Validate candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci
+          npm audit --audit-level=high
+          npm run typecheck
+          npm run lint
+          npm run build
+      - name: Publish validated candidate to Development only
+        if: steps.sync.outputs.changed == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ steps.sync.outputs.base }}
+          CANDIDATE: ${{ steps.sync.outputs.head }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = vikasreddymusku/tinitiateaiwebsite
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$BASE" =~ ^[0-9a-f]{40}$ && "$CANDIDATE" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          git merge-base --is-ancestor "$BASE" "$CANDIDATE"
+          git diff --quiet "$BASE" "$CANDIDATE" -- .github scripts/dev-upstream-sync.sh
+          remote=https://github.com/vikasreddymusku/tinitiateaiwebsite.git
+          test "$(git ls-remote --exit-code "$remote" refs/heads/main | cut -f1)" = "$BASE" || { echo "::error::Development advanced during validation; rerun safely."; exit 1; }
+          git -c credential.helper= -c credential.helper='!f() { printf "username=x-access-token\npassword=%s\n" "$GH_TOKEN"; }; f' push "$remote" "$CANDIDATE:refs/heads/main"
+      - name: Confirm no-op
+        if: steps.sync.outputs.changed == 'false'
+        run: echo "Both upstream commits already included; validation passed. Nothing to push."
